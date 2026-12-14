@@ -1,0 +1,17 @@
+[package]
+name = "djcs-projects"
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+license.workspace = true
+
+[lints]
+workspace = true
+
+[dependencies]
+async-trait = { workspace = true }
+djcs-domain = { path = "../domain" }
+djcs-media = { path = "../media" }
+djcs-synchronization = { path = "../synchronization" }
+djcs-templates = { path = "../templates" }
+serde = { workspace = true }
