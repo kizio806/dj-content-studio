@@ -1,0 +1,1 @@
+{"default":{"identifier":"default","description":"Minimum desktop capabilities for DJ Content Studio: window management and explicit native file open/save dialogs only. No shell execution or unrestricted filesystem scope.","local":true,"windows":["main"],"permissions":["core:default","dialog:allow-open","dialog:allow-save"]}}

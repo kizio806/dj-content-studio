@@ -1,0 +1,41 @@
+[package]
+name = "djcs-desktop"
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+license.workspace = true
+description = "DJ Content Studio desktop application (Tauri 2 host)"
+
+[lib]
+name = "dj_content_studio_desktop_lib"
+crate-type = ["staticlib", "cdylib", "rlib"]
+
+[lints]
+workspace = true
+
+[build-dependencies]
+tauri-build = { workspace = true }
+
+[dependencies]
+djcs-application = { path = "../../../crates/application" }
+djcs-contracts = { path = "../../../crates/contracts" }
+djcs-database = { path = "../../../crates/database" }
+djcs-domain = { path = "../../../crates/domain" }
+djcs-image-processing = { path = "../../../crates/image-processing" }
+djcs-job-system = { path = "../../../crates/job-system" }
+djcs-media-ffmpeg = { path = "../../../crates/media-ffmpeg" }
+djcs-media-ffprobe = { path = "../../../crates/media-ffprobe" }
+djcs-rekordbox = { path = "../../../crates/rekordbox" }
+djcs-storage = { path = "../../../crates/storage" }
+tauri = { workspace = true }
+tauri-plugin-dialog = { workspace = true }
+tokio = { workspace = true }
+tracing = { workspace = true }
+tracing-subscriber = { workspace = true }
+
+[dev-dependencies]
+djcs-media = { path = "../../../crates/media" }
+djcs-process-manager = { path = "../../../crates/process-manager" }
+djcs-test-support = { path = "../../../crates/test-support" }
+tempfile = { workspace = true }
+tokio-util = { workspace = true }
