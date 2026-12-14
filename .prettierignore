@@ -1,0 +1,7 @@
+node_modules
+dist
+build
+coverage
+target
+pnpm-lock.yaml
+apps/desktop/src/bindings/contracts.generated.ts

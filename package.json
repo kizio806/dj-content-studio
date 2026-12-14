@@ -1,0 +1,44 @@
+{
+  "name": "dj-content-studio",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Open-source Rust-first local desktop toolkit for automated DJ video production.",
+  "packageManager": "pnpm@11.26.0",
+  "engines": {
+    "node": ">=20.0.0",
+    "pnpm": ">=9.0.0"
+  },
+  "scripts": {
+    "dev": "pnpm --filter @dj-content-studio/desktop exec tauri dev",
+    "dev:frontend": "pnpm --filter @dj-content-studio/desktop dev:frontend",
+    "build": "pnpm --filter @dj-content-studio/desktop build",
+    "desktop:build": "pnpm --filter @dj-content-studio/desktop exec tauri build",
+    "typecheck": "pnpm --filter @dj-content-studio/desktop typecheck",
+    "lint": "eslint apps/desktop/src",
+    "test": "pnpm --filter @dj-content-studio/desktop test",
+    "test:unit": "pnpm --filter @dj-content-studio/desktop test",
+    "test:coverage": "pnpm --filter @dj-content-studio/desktop test:coverage",
+    "test:mutation": "stryker run",
+    "tauri": "pnpm --filter @dj-content-studio/desktop exec tauri",
+    "contracts:export": "cargo run -p djcs-contracts --bin export_contracts",
+    "check:boundaries": "node --test scripts/check-boundaries.test.mjs && node scripts/check-boundaries.mjs",
+    "format": "prettier --write apps/desktop/src scripts .github docs .agents README.md",
+    "format:check": "prettier --check apps/desktop/src scripts .github docs .agents README.md"
+  },
+  "devDependencies": {
+    "@eslint/js": "^9.21.0",
+    "@stryker-mutator/core": "^10.1.1",
+    "@stryker-mutator/vitest-runner": "^10.1.1",
+    "@testing-library/jest-dom": "^6.9.1",
+    "@testing-library/react": "^16.3.3",
+    "@types/node": "^22.13.10",
+    "@vitest/coverage-v8": "^5.1.2",
+    "axe-core": "^4.14.1",
+    "eslint": "^9.21.0",
+    "jsdom": "^26.1.0",
+    "prettier": "^3.5.3",
+    "typescript": "^5.8.2",
+    "typescript-eslint": "^8.26.1",
+    "vitest": "^5.1.2"
+  }
+}

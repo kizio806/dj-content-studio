@@ -1,0 +1,42 @@
+# Dependencies
+node_modules/
+.pnpm-store/
+
+# Build outputs
+dist/
+build/
+target/
+*.tsbuildinfo
+
+# Environment & secrets
+.env
+.env.local
+.env.*.local
+
+# Logs & temporary files
+logs/
+*.log
+npm-debug.log*
+pnpm-debug.log*
+tmp/
+.tmp/
+*.tmp
+
+# Local runtime scratch/media data (never commit media or project databases)
+*.sqlite3
+*.sqlite3-wal
+*.sqlite3-shm
+storage/
+
+# OS & editor files
+.DS_Store
+Thumbs.db
+.vscode/*
+!.vscode/extensions.json
+.idea/
+
+# Test coverage & reports
+coverage/
+test-results/
+.stryker-tmp/
+reports/
