@@ -30,7 +30,7 @@ describe('DJ Content Studio Desktop (WebDriver)', () => {
       { timeout: 10000, timeoutMsg: 'Created project did not enter Stage 1 studio workspace' },
     );
 
-    const settingsLink = await $('a[href="#/settings"], a[href="/settings"]');
+    const settingsLink = await $('nav[aria-label="Main navigation"] a*=Settings');
     await settingsLink.waitForClickable({ timeout: 5000 });
     await settingsLink.click();
 
