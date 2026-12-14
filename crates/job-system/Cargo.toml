@@ -1,0 +1,32 @@
+[package]
+name = "djcs-job-system"
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+license.workspace = true
+
+[lints]
+workspace = true
+
+[dependencies]
+async-trait = { workspace = true }
+djcs-application = { path = "../application" }
+djcs-assets = { path = "../assets" }
+djcs-contracts = { path = "../contracts" }
+djcs-domain = { path = "../domain" }
+djcs-media = { path = "../media" }
+djcs-projects = { path = "../projects" }
+djcs-rendering = { path = "../rendering" }
+djcs-storage = { path = "../storage" }
+djcs-templates = { path = "../templates" }
+tokio = { workspace = true }
+tokio-util = { workspace = true }
+tracing = { workspace = true }
+
+[dev-dependencies]
+djcs-database = { path = "../database" }
+djcs-image-processing = { path = "../image-processing" }
+djcs-media-ffmpeg = { path = "../media-ffmpeg" }
+djcs-media-ffprobe = { path = "../media-ffprobe" }
+djcs-test-support = { path = "../test-support" }
+tempfile = { workspace = true }

@@ -1,0 +1,24 @@
+[package]
+name = "djcs-application"
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+license.workspace = true
+
+[lints]
+workspace = true
+
+[dependencies]
+async-trait = { workspace = true }
+djcs-assets = { path = "../assets" }
+djcs-contracts = { path = "../contracts" }
+djcs-domain = { path = "../domain" }
+djcs-media = { path = "../media" }
+djcs-projects = { path = "../projects" }
+djcs-rendering = { path = "../rendering" }
+djcs-synchronization = { path = "../synchronization" }
+djcs-templates = { path = "../templates" }
+tracing = { workspace = true }
+
+[dev-dependencies]
+tokio = { workspace = true }

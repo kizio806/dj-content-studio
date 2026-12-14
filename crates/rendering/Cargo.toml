@@ -1,0 +1,18 @@
+[package]
+name = "djcs-rendering"
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+license.workspace = true
+
+[lints]
+workspace = true
+
+[dependencies]
+async-trait = { workspace = true }
+djcs-domain = { path = "../domain" }
+djcs-media = { path = "../media" }
+djcs-projects = { path = "../projects" }
+djcs-templates = { path = "../templates" }
+serde = { workspace = true }
+tokio-util = { workspace = true }
