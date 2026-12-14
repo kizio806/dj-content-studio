@@ -11,19 +11,19 @@ This document is the canonical persistent task memory for **DJ Content Studio** 
 - **Creation Date:** 2026-12-14
 - **Last Update:** 2026-12-14
 - **Current Branch:** `main` (`main...origin/main`)
-- **Last Verified HEAD:** `2097633` (`Initial commit` — tracks only `LICENSE`; preparing structured Conventional Commit series)
-- **Overall Status:** `IN_PROGRESS` (Local CI + Tauri release binary verified; committing, pushing, and monitoring remote GitHub Actions)
-- **Current Phase:** Commit History, Push & Remote CI Verification
-- **Current Active Task:** `GIT-001` / `TEST-003` / `TEST-005` / `REL-001`
-- **Next Recommended Task:** Create logical Conventional Commits, verify clean checkout, push to `origin/main`, and monitor GitHub Actions.
+- **Last Verified HEAD:** `68fc183` (`main`, pushed to `origin/main` at `https://github.com/kizio806/dj-content-studio.git`)
+- **Overall Status:** `DONE` (`GO` — all 34 remediation tasks complete; local CI, clean-checkout, Security, CodeQL, Linux/Windows/macOS CI, Linux WebDriver E2E, and Cross-Platform Release dry-run all verified green)
+- **Current Phase:** Completed
+- **Current Active Task:** None
+- **Next Recommended Task:** Owner review for optional `SONAR_TOKEN` / macOS signing secrets and explicit approval before tagging a stable `v1.0.0` release.
 
 ---
 
 ## B. Executive Progress
 
 - **Total Tasks:** 34
-- **Completed Tasks (`DONE`):** 30 (`INIT-001`..`INIT-004`, `E2E-001`, `ARCH-001`..`ARCH-010`, `CI-001`..`CI-003`, `LIFE-001`, `APP-001`, `DOM-001`, `JOB-001`, `SEC-001`, `RBX-001`, `STORE-001`, `STORE-002`, `UI-001`..`UI-005`, `TEST-001`, `TEST-002`, `TEST-004`, `DOC-001`..`DOC-004`)
-- **In-Progress Tasks (`IN_PROGRESS`):** 4 (`GIT-001`, `REL-001`, `TEST-003`, `TEST-005`)
+- **Completed Tasks (`DONE`):** 34 (`INIT-001`..`INIT-004`, `GIT-001`, `E2E-001`, `ARCH-001`..`ARCH-010`, `CI-001`..`CI-003`, `LIFE-001`, `APP-001`, `DOM-001`, `JOB-001`, `SEC-001`, `RBX-001`, `STORE-001`, `STORE-002`, `UI-001`..`UI-005`, `REL-001`, `TEST-001`..`TEST-005`, `DOC-001`..`DOC-004`)
+- **In-Progress Tasks (`IN_PROGRESS`):** 0
 - **Blocked Tasks (`BLOCKED`):** 0
 - **Deferred Tasks (`DEFERRED`):** 0
 - **Remaining Tasks (`BACKLOG` / `READY`):** 0
@@ -42,7 +42,7 @@ This document is the canonical persistent task memory for **DJ Content Studio** 
 
 ### Phase A — Critical Delivery and Repository Reproducibility
 
-- `GIT-001` | P1 | Git Hygiene | `IN_PROGRESS` — Staging complete repository via explicit pathspecs in logical Conventional Commits (`Cargo.lock`, `pnpm-lock.yaml`, `e2e-desktop/pnpm-lock.yaml` included; `target/`, `node_modules/`, `dist/`, `coverage/` excluded).
+- `GIT-001` | P1 | Git Hygiene | `DONE` — Staged and pushed the complete repository via explicit pathspecs in logical Conventional Commits (`65d92ea`..`68fc183`), including `Cargo.lock`, `pnpm-lock.yaml`, and `e2e-desktop/pnpm-lock.yaml`; verified clean-checkout build and tests.
 - `CI-001` | P1 | CI / Delivery | `DONE` — Fixed truncated SHA in `.github/workflows/ci.yml` to verified `v8.5.1` SHA `70bad232163b09d998ea0707ee80c0ec80798c16` (via `git ls-remote`).
 - `E2E-001` | P2 | CI / E2E | `DONE` — Created standalone `e2e-desktop/package.json` and `e2e-desktop/pnpm-lock.yaml` (`@wdio/*@9.33.1`), removed ephemeral `npm install --no-save` from `ci.yml`, verified `pnpm --dir e2e-desktop --ignore-workspace install --frozen-lockfile --ignore-scripts` and `wdio --version` (`9.33.1`), keeping root `pnpm audit --audit-level=high` at 0 high/critical advisories.
 - `ARCH-001` / `ARCH-010` | P2 | Build / Packaging | `DONE` — Evaluated `KEEP pnpm-workspace.yaml`: `pnpm-workspace.yaml` provides `allowBuilds: esbuild: true` for pnpm 11 and isolates root lint/test/Stryker tooling from `apps/desktop` runtime/Tauri dependencies (`ADR-001`).
@@ -79,12 +79,12 @@ This document is the canonical persistent task memory for **DJ Content Studio** 
 
 - `CI-002` | P3 | CI | `DONE` — Removed duplicate `pnpm audit` from `ci.yml` and skipped duplicate Linux `clippy`/`cargo test` in `desktop-matrix`.
 - `CI-003` | P3 | Tooling | `DONE` — Verified `djcs-contracts` Specta freshness test, `check-boundaries.mjs` (5/5), and toolchain consistency.
-- `REL-001` | P1 | Release | `IN_PROGRESS` — Created cross-platform `.github/workflows/release.yml` (Linux AppImage/deb, Windows NSIS/MSI, macOS DMG/app, `workflow_dispatch` dry-run, draft release on `vX.Y.Z` tag); awaiting remote CI validation.
-- `TEST-001` | P2 | Testing | `DONE` — Regression tests added and passing for `LIFE-001`, `APP-001`, `DOM-001`, `SEC-001`, `RBX-001`, `STORE-002`, `UI-001`, `UI-005`.
+- `REL-001` | P1 | Release | `DONE` — Created `.github/workflows/release.yml` and verified `workflow_dispatch` (`dry_run=true`, run `49394222035`) across `ubuntu-latest` (`installers-linux`), `macos-latest` (`installers-macos`), and `windows-latest` (`installers-windows`). Draft GitHub Release creation remains tag-only (`vX.Y.Z`) pending explicit owner approval.
+- `TEST-001` | P2 | Testing | `DONE` — Regression tests added and passing for `LIFE-001`, `APP-001`, `DOM-001`, `SEC-001`, `RBX-001`, `STORE-002`, `UI-001`, `UI-005`, plus `scheduler.rs` failure ordering and Windows filename compatibility.
 - `TEST-002` | P3 | Testing | `DONE` — Audited test layers (`docs/testing.md`).
-- `TEST-003` | P2 | Security Testing | `IN_PROGRESS` — `pnpm audit --audit-level=high` passed locally (0 high/critical); `cargo-deny`, `cargo-audit`, CodeQL, Gitleaks, OSV-Scanner queued for remote GitHub Actions verification.
-- `TEST-004` | P3 | Quality Infra | `DONE` — Ran `pnpm test:coverage` locally (`98.61%` Stmts, `95.16%` Branch, `98.36%` Funcs, `99.31%` Lines).
-- `TEST-005` | P1 | Cross-Platform | `IN_PROGRESS` — Linux `tauri build --no-bundle` and `cargo test --workspace --locked` passed locally; Windows, macOS, and `desktop-webdriver-e2e` queued for remote GitHub Actions verification.
+- `TEST-003` | P2 | Security Testing | `DONE` — `Security & Supply Chain Checks` (`49411120847`: `cargo audit`, `cargo deny`, `osv-scanner`, `pnpm audit --audit-level=high`, `gitleaks`) and `CodeQL` (`49411120325`) passed remotely after upgrading `sqlx` to `0.9.1`, adding `publish = false` to all 19 workspace `Cargo.toml` manifests, and documenting `osv-scanner.toml` / `deny.toml` policy exceptions.
+- `TEST-004` | P3 | Quality Infra | `DONE` — Ran `pnpm test:coverage` locally (`98.61%` Stmts, `95.16%` Branch, `98.36%` Funcs, `99.31%` Lines) and verified remotely in `CI` (`49411120332`, `Frontend Quality & Coverage (>= 95%)`).
+- `TEST-005` | P1 | Cross-Platform | `DONE` — `CI` (`49411120332`) passed all 9 jobs: `ubuntu-latest`, `windows-latest`, `macos-latest`, `Native Desktop E2E (Linux WebDriver Smoke)` (`webkitgtk-webdriver` + `tauri-driver` + `xvfb`), `Codecov`, `SonarCloud` (skipped cleanly with notice while `SONAR_TOKEN` is unset), and `Mandatory CI Quality Gate`.
 
 ### Phase G — Documentation and Agent System
 
@@ -103,8 +103,16 @@ This document is the canonical persistent task memory for **DJ Content Studio** 
 
 ---
 
-## E. Session Handoff
+## E. External Limitations & Owner Actions
 
-- **Last Completed Task:** `E2E-001`, `ARCH-001`, `DOC-002`
-- **Current Task:** `GIT-001` (creating clean Conventional Commit history), `REL-001`, `TEST-003`, `TEST-005`
-- **Exact Point Where Work Stopped:** All local CI checks (`pnpm audit`, `format:check`, `check:boundaries`, `lint`, `typecheck`, `test:coverage`, `cargo fmt`, `cargo clippy --all-features -D warnings`, `cargo test --workspace --locked`, `tauri build --no-bundle`) passed. Ready to commit, verify clean checkout, push to `origin/main`, and monitor remote GitHub Actions.
+- **`SONAR_TOKEN` secret:** Not configured in repository secrets; `ci.yml` skips the `sonarcloud` scan step with a `::notice::` until `SONAR_TOKEN` is added.
+- **macOS signing/notarization:** Apple Developer signing/notarization secrets are not configured; `.github/workflows/release.yml` produces unsigned `.app`/`.dmg` artifacts on `macos-latest`.
+- **Stable Release Tag:** No stable `v1.0.0` tag or published GitHub Release was created, pending explicit repository owner approval.
+
+---
+
+## F. Session Handoff
+
+- **Last Completed Task:** `GIT-001`, `TEST-003`, `TEST-005`, `REL-001`
+- **Current Task:** None (34/34 `DONE`)
+- **Exact Point Where Work Stopped:** Remote `CI` (`49411120332`), `Security & Supply Chain Checks` (`49411120847`), `CodeQL` (`49411120325`), and `Cross-Platform Desktop Release` dry-run (`49394222035`) all completed with `success`.
