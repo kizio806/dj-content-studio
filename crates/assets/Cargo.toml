@@ -1,0 +1,15 @@
+[package]
+name = "djcs-assets"
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+license.workspace = true
+
+[lints]
+workspace = true
+
+[dependencies]
+async-trait = { workspace = true }
+djcs-domain = { path = "../domain" }
+quick-xml = { workspace = true }
+serde = { workspace = true }

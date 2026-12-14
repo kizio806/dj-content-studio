@@ -1,0 +1,26 @@
+[package]
+name = "djcs-media-ffmpeg"
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+license.workspace = true
+
+[lints]
+workspace = true
+
+[dependencies]
+async-trait = { workspace = true }
+djcs-domain = { path = "../domain" }
+djcs-media = { path = "../media" }
+djcs-media-ffprobe = { path = "../media-ffprobe" }
+djcs-process-manager = { path = "../process-manager" }
+djcs-rendering = { path = "../rendering" }
+djcs-storage = { path = "../storage" }
+djcs-synchronization = { path = "../synchronization" }
+djcs-templates = { path = "../templates" }
+tempfile = { workspace = true }
+tokio = { workspace = true }
+tokio-util = { workspace = true }
+
+[dev-dependencies]
+image = { workspace = true }

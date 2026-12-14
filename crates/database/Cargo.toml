@@ -1,0 +1,32 @@
+[package]
+name = "djcs-database"
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+license.workspace = true
+
+[lints]
+workspace = true
+
+[dependencies]
+async-trait = { workspace = true }
+djcs-application = { path = "../application" }
+djcs-contracts = { path = "../contracts" }
+djcs-domain = { path = "../domain" }
+djcs-projects = { path = "../projects" }
+djcs-rendering = { path = "../rendering" }
+djcs-storage = { path = "../storage" }
+djcs-synchronization = { path = "../synchronization" }
+djcs-templates = { path = "../templates" }
+serde_json = { workspace = true }
+sqlx = { workspace = true }
+tokio = { workspace = true }
+uuid = { workspace = true }
+
+[dev-dependencies]
+criterion = { workspace = true }
+tempfile = { workspace = true }
+
+[[bench]]
+name = "sqlite_bench"
+harness = false

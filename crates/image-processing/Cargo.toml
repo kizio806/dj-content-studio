@@ -1,0 +1,25 @@
+[package]
+name = "djcs-image-processing"
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+license.workspace = true
+
+[lints]
+workspace = true
+
+[dependencies]
+async-trait = { workspace = true }
+base64 = { workspace = true }
+djcs-assets = { path = "../assets" }
+djcs-domain = { path = "../domain" }
+djcs-storage = { path = "../storage" }
+image = { workspace = true }
+resvg = { workspace = true }
+tokio = { workspace = true }
+usvg = { workspace = true }
+uuid = { workspace = true }
+
+[dev-dependencies]
+djcs-templates = { path = "../templates" }
+tempfile = { workspace = true }
