@@ -1,0 +1,36 @@
+[package]
+name = "djcs-fuzz"
+version = "0.0.0"
+publish = false
+edition = "2021"
+
+[package.metadata]
+cargo-fuzz = true
+
+[dependencies]
+libfuzzer-sys = "0.4"
+djcs-rekordbox = { path = "../crates/rekordbox" }
+djcs-assets = { path = "../crates/assets" }
+djcs-storage = { path = "../crates/storage" }
+djcs-templates = { path = "../crates/templates" }
+serde_json = "1.0"
+
+[[bin]]
+name = "rekordbox_xml"
+path = "fuzz_targets/rekordbox_xml.rs"
+doc = false
+
+[[bin]]
+name = "svg_safety"
+path = "fuzz_targets/svg_safety.rs"
+doc = false
+
+[[bin]]
+name = "safe_path"
+path = "fuzz_targets/safe_path.rs"
+doc = false
+
+[[bin]]
+name = "theme_config"
+path = "fuzz_targets/theme_config.rs"
+doc = false

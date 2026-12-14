@@ -1,0 +1,18 @@
+{
+  "id": "default",
+  "name": "Studio Default",
+  "brandLabel": "DJ STUDIO",
+  "palette": {
+    "background": "#0E0F12",
+    "surface": "#181A20",
+    "textPrimary": "#F4F4F6",
+    "textSecondary": "#A1A7B3",
+    "accent": "#E5E7EB",
+    "border": "#2A2E38"
+  },
+  "typography": {
+    "fontFamily": "Liberation Sans",
+    "titleWeight": 700,
+    "labelWeight": 500
+  }
+}
