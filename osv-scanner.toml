@@ -1,0 +1,37 @@
+# OSV-Scanner policy exceptions (strictly scoped to unfixable notices and dev-only tooling).
+# Production Rust vulnerabilities (libsqlite3-sys, rsa) were resolved by upgrading sqlx to 0.9.1.
+
+[[IgnoredVulns]]
+id = "RUSTSEC-2026-0543"
+ignoreUntil = 2027-06-01
+reason = "Informational unmaintained notice for chrono 0.4.46; no patched release exists and chrono is required by sqlx 0.9.1."
+
+[[IgnoredVulns]]
+id = "GHSA-c859-jr93-m5j4"
+ignoreUntil = 2027-06-01
+reason = "Medium ReDoS in minimatch 10.2.6; transitive dev-only dependency of @stryker-mutator/core 10.1.1 (never bundled or shipped)."
+
+[[IgnoredVulns]]
+id = "GHSA-g3hv-75wg-m249"
+ignoreUntil = 2027-06-01
+reason = "Medium ReDoS in minimatch 10.2.6; transitive dev-only dependency of @stryker-mutator/core 10.1.1 (never bundled or shipped)."
+
+[[IgnoredVulns]]
+id = "GHSA-4mjr-xmp4-gh2g"
+ignoreUntil = 2027-06-01
+reason = "Medium advisory in qs 6.15.1; transitive dev-only dependency of @stryker-mutator/core 10.1.1 via typed-rest-client (never bundled or shipped)."
+
+[[IgnoredVulns]]
+id = "GHSA-6pq8-jhm2-2vcw"
+ignoreUntil = 2027-06-01
+reason = "Medium advisory in qs 6.15.1; transitive dev-only dependency of @stryker-mutator/core 10.1.1 via typed-rest-client (never bundled or shipped)."
+
+[[IgnoredVulns]]
+id = "GHSA-q8mj-m7cp-5q26"
+ignoreUntil = 2027-06-01
+reason = "Medium advisory in qs 6.15.1; transitive dev-only dependency of @stryker-mutator/core 10.1.1 via typed-rest-client (never bundled or shipped)."
+
+[[IgnoredVulns]]
+id = "GHSA-x5fp-wj9c-mxmx"
+ignoreUntil = 2027-06-01
+reason = "Medium advisory in qs 6.15.1; transitive dev-only dependency of @stryker-mutator/core 10.1.1 via typed-rest-client (never bundled or shipped)."
