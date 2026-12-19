@@ -182,10 +182,16 @@ async fn preserves_original_source_files_and_cleans_orphaned_temp_dirs_on_recove
     }
 
     // Special-character source paths + failed re-render recovery preserve prior valid render
-    let special_dir = tmp.path().join("Club Set #2 (Live)?");
+    // (`?` is forbidden in Windows filenames, so use `&` on Windows).
+    let (special_dir_name, cam_name, wav_name) = if cfg!(windows) {
+        ("Club Set #2 (Live) &", "cam #1 &.mp4", "master #1 &.wav")
+    } else {
+        ("Club Set #2 (Live)?", "cam #1?.mp4", "master #1?.wav")
+    };
+    let special_dir = tmp.path().join(special_dir_name);
     tokio::fs::create_dir_all(&special_dir).await.unwrap();
-    let special_cam = special_dir.join("cam #1?.mp4");
-    let special_wav = special_dir.join("master #1?.wav");
+    let special_cam = special_dir.join(cam_name);
+    let special_wav = special_dir.join(wav_name);
     generate_synthetic_camera_mp4(&special_cam, 1.5)
         .await
         .unwrap();

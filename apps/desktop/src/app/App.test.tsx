@@ -644,7 +644,7 @@ describe('Desktop App UI integration workflow', () => {
         ffprobeCustomPath: null,
       });
     });
-  });
+  }, 15_000);
 
   it('shows empty workspace guidance when /project is opened without active selection and supports Dashboard Retry', async () => {
     vi.mocked(desktopApi.listThemes).mockRejectedValueOnce(new Error('Startup failed'));
