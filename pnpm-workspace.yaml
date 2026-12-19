@@ -3,3 +3,14 @@ packages:
 
 allowBuilds:
   esbuild: true
+
+minimumReleaseAgeExclude:
+  - '@stryker-mutator/api@10.2.0'
+  - '@stryker-mutator/core@10.2.0'
+  - '@stryker-mutator/instrumenter@10.2.0'
+  - '@stryker-mutator/util@10.2.0'
+  - '@stryker-mutator/vitest-runner@10.2.0'
+
+overrides:
+  '@stryker-mutator/core>minimatch': '^11.0.8'
+  'typed-rest-client>qs': '^6.16.1'
