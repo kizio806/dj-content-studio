@@ -143,7 +143,7 @@ xvfb-run -a pnpm --dir e2e-desktop --ignore-workspace test
 - [`docs/installation.md`](docs/installation.md) — Linux, Windows, and macOS prerequisites and packaging
 - [`docs/testing.md`](docs/testing.md) — Rust, Vitest (`>= 95%`), StrykerJS, `proptest`, Criterion, `cargo-fuzz`, and WebdriverIO E2E
 - [`docs/troubleshooting.md`](docs/troubleshooting.md) — Runtime, WebView, FFmpeg, and file-lock diagnostics
-- [`docs/engineering/REMEDIATION.md`](docs/engineering/REMEDIATION.md) — Complete engineering remediation & CI verification ledger
+- [`CHANGELOG.md`](CHANGELOG.md) — Release history and version notes
 
 ---
 
