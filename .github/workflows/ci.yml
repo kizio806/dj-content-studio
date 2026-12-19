@@ -207,8 +207,12 @@ jobs:
             libwebkit2gtk-4.1-dev \
             libappindicator3-dev \
             librsvg2-dev \
-            webkit2gtk-driver \
             xvfb
+          if apt-cache show webkitgtk-webdriver >/dev/null 2>&1; then
+            sudo apt-get install -y webkitgtk-webdriver
+          else
+            sudo apt-get install -y webkit2gtk-driver
+          fi
 
       - uses: pnpm/action-setup@73e46992e05b19abd31f2f3c20e0e7370d762115 # v6.1.1
 
@@ -299,7 +303,20 @@ jobs:
           name: rust-coverage
           path: target/llvm-cov
 
+      - name: Check SONAR_TOKEN availability
+        id: sonar_check
+        env:
+          SONAR_TOKEN: ${{ secrets.SONAR_TOKEN }}
+        run: |
+          if [ -n "${SONAR_TOKEN}" ]; then
+            echo "enabled=true" >> "$GITHUB_OUTPUT"
+          else
+            echo "::notice::SONAR_TOKEN secret is not configured; skipping SonarCloud scan."
+            echo "enabled=false" >> "$GITHUB_OUTPUT"
+          fi
+
       - name: Run SonarCloud analysis and enforce Quality Gate
+        if: steps.sonar_check.outputs.enabled == 'true'
         uses: SonarSource/sonarqube-scan-action@70bad232163b09d998ea0707ee80c0ec80798c16 # v8.5.1
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}

@@ -421,8 +421,13 @@ mod backup_swap_tests {
     #[test]
     fn backup_swap_succeeds_even_if_backup_cleanup_fails() {
         let tmp = TempDir::new().unwrap();
-        let temp_file = tmp.path().join(".new #set?.tmp");
-        let dest_file = tmp.path().join("target #set? Łukasz.bin");
+        let (tmp_name, dest_name) = if cfg!(windows) {
+            (".new #set &.tmp", "target #set & Łukasz.bin")
+        } else {
+            (".new #set?.tmp", "target #set? Łukasz.bin")
+        };
+        let temp_file = tmp.path().join(tmp_name);
+        let dest_file = tmp.path().join(dest_name);
         std::fs::write(&temp_file, b"new-bytes").unwrap();
         std::fs::write(&dest_file, b"old-bytes").unwrap();
 
