@@ -181,6 +181,19 @@ impl RenderScheduler for LocalRenderScheduler {
                     (RenderJobStatus::Failed, "failed")
                 };
 
+                // Persist project recovery/failure state before marking the job terminal so any
+                // observer polling `find_job_by_id` or receiving the terminal event sees the
+                // updated project status immediately.
+                if let Ok(Some(mut project)) = ctx.project_repo.find_project_by_id(project_id).await
+                {
+                    if next_status == RenderJobStatus::Cancelled {
+                        project.restore_after_cancellation_or_interruption(now);
+                    } else {
+                        project.mark_render_failed(now);
+                    }
+                    let _ = ctx.project_repo.save_project(&project).await;
+                }
+
                 if current
                     .transition(
                         next_status,
@@ -194,16 +207,6 @@ impl RenderScheduler for LocalRenderScheduler {
                 {
                     let _ = ctx.render_job_repo.update_job(&current).await;
                     emit_job_event(ctx.event_sink.as_ref(), &current);
-                }
-
-                if let Ok(Some(mut project)) = ctx.project_repo.find_project_by_id(project_id).await
-                {
-                    if next_status == RenderJobStatus::Cancelled {
-                        project.restore_after_cancellation_or_interruption(now);
-                    } else {
-                        project.mark_render_failed(now);
-                    }
-                    let _ = ctx.project_repo.save_project(&project).await;
                 }
 
                 if next_status == RenderJobStatus::Failed {
