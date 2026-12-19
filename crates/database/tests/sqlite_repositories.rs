@@ -91,8 +91,14 @@ async fn persists_projects_tracks_render_jobs_settings_and_backup() {
 #[tokio::test]
 async fn opens_special_character_paths_batches_list_projects_and_guards_terminal_jobs() {
     let tmp = TempDir::new().unwrap();
-    // F-03: Directory path with '#', '?', and spaces must open cleanly without URI parsing failures
-    let special_db_path = tmp.path().join("#studio dir?v=1").join("data.sqlite3");
+    // F-03: Directory path with '#', spaces, and URI-reserved characters must open cleanly without
+    // URI parsing failures (`?` is forbidden in Windows filenames, so use `&` on Windows).
+    let special_dir = if cfg!(windows) {
+        "#studio dir & v=1"
+    } else {
+        "#studio dir?v=1"
+    };
+    let special_db_path = tmp.path().join(special_dir).join("data.sqlite3");
     let db = SqliteDatabase::open(&special_db_path).await.unwrap();
 
     // F-04: Batch list_projects across 5 projects preserves ordering and exact tracks
