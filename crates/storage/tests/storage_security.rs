@@ -69,9 +69,22 @@ async fn atomic_copy_preserves_source_and_replaces_existing_destination() {
 #[tokio::test]
 async fn concurrent_atomic_copies_with_special_characters_never_produce_torn_output() {
     let tmp = TempDir::new().unwrap();
-    let src_a = tmp.path().join("src #A?.bin");
-    let src_b = tmp.path().join("src #B Łukasz?.bin");
-    let dest = tmp.path().join("out #target?/render #1?.bin");
+    let (src_a_name, src_b_name, dest_rel) = if cfg!(windows) {
+        (
+            "src #A &.bin",
+            "src #B Łukasz &.bin",
+            "out #target &/render #1 &.bin",
+        )
+    } else {
+        (
+            "src #A?.bin",
+            "src #B Łukasz?.bin",
+            "out #target?/render #1?.bin",
+        )
+    };
+    let src_a = tmp.path().join(src_a_name);
+    let src_b = tmp.path().join(src_b_name);
+    let dest = tmp.path().join(dest_rel);
 
     let payload_a = vec![b'A'; 64 * 1024];
     let payload_b = vec![b'B'; 64 * 1024];
