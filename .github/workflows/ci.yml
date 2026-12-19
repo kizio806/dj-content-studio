@@ -239,10 +239,10 @@ jobs:
         run: chmod +x target/release/djcs-desktop
 
       - name: Install locked WebdriverIO dependencies
-        run: pnpm --dir e2e-desktop --ignore-workspace install --frozen-lockfile --ignore-scripts
+        run: pnpm --dir e2e-desktop install --frozen-lockfile --ignore-scripts
 
       - name: Run headless WebDriver smoke test against compiled Tauri app
-        run: xvfb-run -a pnpm --dir e2e-desktop --ignore-workspace test
+        run: xvfb-run -a pnpm --dir e2e-desktop test
 
   codecov:
     name: Codecov Dual-Language Coverage Upload

@@ -19,8 +19,8 @@ pnpm --filter @dj-content-studio/desktop exec tauri build --no-bundle
 ## Executing
 
 ```bash
-pnpm --dir e2e-desktop --ignore-workspace install --frozen-lockfile --ignore-scripts
-xvfb-run -a pnpm --dir e2e-desktop --ignore-workspace test
+pnpm --dir e2e-desktop install --frozen-lockfile --ignore-scripts
+xvfb-run -a pnpm --dir e2e-desktop test
 ```
 
 WebdriverIO (`@wdio/*`) is pinned in `e2e-desktop/package.json` and `e2e-desktop/pnpm-lock.yaml` (isolated from the root workspace audit), while `tauri-driver` and `webkit2gtk-driver` are installed in the target OS environment. Full backend-to-FFmpeg desktop pipeline assertions (project creation, media import, track titles, artwork rasterization, audio offset synchronization, FFmpeg MP4 render, FFprobe validation, `appmedia://` HTTP 206 streaming, and export) are executed directly in CI on every push/PR by:
